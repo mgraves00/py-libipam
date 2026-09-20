@@ -75,6 +75,9 @@ class ipam:
             key = kwargs.get('key')
             self.db = db_http(server,port,key)
 
+    def version(self, *args, **kwargs):
+        return self.db.version()
+
     def find_domain(self, *args, **kwargs):
         return self.db.find_domain(*args, **kwargs)
     def add_domain(self, *args, **kwargs):

@@ -104,8 +104,13 @@ class db_sqlite3:
             self.con = None
 
     def version(self):
+        ret = []
         sql = 'SELECT value FROM defaults WHERE name = :name'
-        return self._query(sql, {'name': 'ipam.version'});
+        res = self._query(sql, {'name': 'ipam.version'});
+        if len(res) > 0 and 'value' in res[0]:
+            return(res[0]['value'])
+        # error fetching version... return 0 to hint at error
+        return("0")
 
     ### Domains
     def find_domain(self, *args, **kwargs):
