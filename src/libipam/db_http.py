@@ -79,6 +79,20 @@ class db_http:
     def close(self):
         pass
 
+    def version(self):
+        headers = {'Authorization': self.api_key}
+        path = [self.URL, "version"]
+        try:
+            res = requests.get("/".join(path),headers=headers)
+        except Exception as e:
+            raise Exception(e)
+        if res.status_code != 200:
+            raise Exception(f'response code {res.status_code}')
+        r = json.loads(res.text)
+        if r['status'] == 'error':
+            raise Exception(r['msg'])
+        return(r['records'])
+
     ### Domains
     def find_domain(self, *args, **kwargs):
         headers = {'Authorization': self.api_key}
