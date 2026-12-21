@@ -82,7 +82,7 @@ class export_unbound:
         # SOA record for reverse zone
         revdom_SOA = self.db.find_domain(revdom)
         if len(revdom_SOA) == 0:
-            raise Exception("network not found")
+            raise Exception("reverse arpa domain not found")
         file.append(f'local-zone: "{revdom}." static')
         # NS records for reverse zone
         resource_records = self.db.find_record("*."+revdom)

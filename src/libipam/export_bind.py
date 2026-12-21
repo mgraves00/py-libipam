@@ -82,7 +82,7 @@ class export_bind:
         # SOA record for reverse zone
         revdom_SOA = self.db.find_domain(revdom)
         if len(revdom_SOA) == 0:
-            raise Exception("network not found")
+            raise Exception("reverse arpa domain not found")
         # NS records for reverse zone
         resource_records = self.db.find_record("*."+revdom)
         ns_recs = extract_records("NS", resource_records)
