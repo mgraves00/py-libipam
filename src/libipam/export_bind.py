@@ -50,7 +50,6 @@ class export_bind:
             'NAPTR':  "{name:<10} {ttl:<6} IN {rr_type} {order} \"{pref}\" \"{flags}\" \"{service\"} \"{regx}\" {value}",
             'NS':     "{name:<10} {ttl:<6} IN {rr_type} {value}.",
             'PTR':    "{revaddr:<10} {ttl:<6} IN {rr_type} {fqdn}",
-            'PTR6':   "{revaddr:<10} {ttl:<6} IN {rr_type} {fqdn}",
             'SRV':    "{name:<10} {ttl:<6} IN {rr_type} {priority} {weight} {port} {value}.",
             'SSHFP':  "{name:<10} {ttl:<6} IN {rr_type} {algo} {type} {value}",
             'TXT':    "{name:<10} {ttl:<6} IN {rr_type} \"{value}\"",

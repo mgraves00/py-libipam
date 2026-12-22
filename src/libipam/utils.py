@@ -201,8 +201,8 @@ def revr_print(fmt, **kwargs):
         kwargs['rr_type'] = 'PTR'
         rr_type = 'PTR'
     elif rr_type == 'AAAA':
-        kwargs['rr_type'] = 'PTR6'
-        rr_type = 'PTR6'
+        kwargs['rr_type'] = 'PTR'
+        rr_type = 'PTR'
     else:
         return("")
     opts = kwargs['options']

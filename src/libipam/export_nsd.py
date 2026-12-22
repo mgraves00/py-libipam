@@ -50,7 +50,6 @@ class export_nsd:
             'NAPTR':  "{fqdn:<25} {ttl:<6} IN {rr_type} {order} \"{pref}\" \"{flags}\" \"{service\"} \"{regx}\" {value}",
             'NS':     "{fqdn:<25} {ttl:<6} IN {rr_type} {value}.",
             'PTR':    "{revaddr:<30} {ttl:<6} IN {rr_type} {fqdn:<25}",
-            'PTR6':   "{revaddr:<30} {ttl:<6} IN {rr_type} {fqdn:<25}",
             'SRV':    "{fqdn:<25} {ttl:<6} IN {rr_type} {priority} {weight} {port} {value}.",
             'SSHFP':  "{fqdn:<25} {ttl:<6} IN {rr_type} {algo} {type} {value}",
             'TXT':    "{fqdn:<25} {ttl:<6} IN {rr_type} \"{value}\"",

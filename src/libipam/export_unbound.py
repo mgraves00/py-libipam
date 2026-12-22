@@ -50,7 +50,6 @@ class export_unbound:
             'NAPTR':  'local-data: \"{fqdn:<25} {ttl:<6} IN {rr_type} {order} \"{pref}\" \"{flags}\" \"{service\"} \"{regx}\" {value}\"',
             'NS':     "local-data: \"{fqdn:<25} {ttl:<6} IN {rr_type} {value}.\"",
             'PTR':    "local-data: \"{revaddr:<30} {ttl:<6} IN {rr_type} {fqdn}\"",
-            'PTR6':   "local-data: \"{revaddr:<30} {ttl:<6} IN {rr_type} {fqdn}\"",
             'SRV':    "local-data: \"{fqdn:<25} {ttl:<6} IN {rr_type} {priority} {weight} {port} {value}.\"",
             'SSHFP':  "local-data: \"{fqdn:<25} {ttl:<6} IN {rr_type} {algo} {type} {value}\"",
             'TXT':    "local-data: '{fqdn:<25} {ttl:<6} IN {rr_type} \"{value}\"'",
