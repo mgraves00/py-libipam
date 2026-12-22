@@ -1,5 +1,5 @@
 #
-VER=1.0.17
+VER=1.0.20
 BASENAME=py-libipam
 RELNAME=${BASENAME}-${VER}
 RELPATH=release
@@ -23,22 +23,24 @@ all:
 	@echo "  make_package"
 	@echo "  update_distfile"
 
-release: prep_release
-	git tag -f v${VER}
+push_release:
 	git push origin --tags
-	@echo "updated tags and pushed to origin."
+	@echo "version updated to ${VER}"
+	@echo "updates pushed to origin."
 	@echo "ready to create release"
 
-prep_release: update_version make_package update_distfile
+release:
+	git tag v${VER}
+
+pre_release: update_version make_package update_distfile
 	git push origin
-	@echo "version updated to ${VER}"
-	@echo "pushed to origin, but didn't update tags"
 
 update_version:
 	sed -i 's/version="\([^"]*\)/version="${VER}/' setup.py
 	sed -i 's/VERSION="\([^"]*\)/VERSION="${VER}/' src/libipam/__init__.py
 	sed -i 's/\(V = *\).*/\1${VER}/' ${obsd_pkg_dir}/Makefile
-	-git commit -m "touch version" setup.py src/libipam/__init__.py ${obsd_pkg_dir}/Makefile
+	sed -i -E 's/(.*libipam)-[0-9\.]+(.*)$$/\1-${VER}.\2/' ${obsd_pkg_dir}/pkg/PLIST
+	-git commit -m "touch version" setup.py src/libipam/__init__.py ${obsd_pkg_dir}/Makefile ${obsd_pkg_dir}/pkg/PLIST
 
 make_package:
 	mkdir -p ${.CURDIR}/${RELPATH}/${RELNAME}/src/libipam
