@@ -114,6 +114,8 @@ class db_sqlite3:
 
     ### Domains
     def find_domain(self, *args, **kwargs):
+#        print(f'find_domain: args {args}')
+#        print(f'find_domain: kwargs {kwargs}')
         name = args[0]
         include_subs = kwargs.get('include_subs',False)
         include_parents = kwargs.get('include_parents',False)
@@ -136,9 +138,11 @@ class db_sqlite3:
             sql=sql+" ORDER BY name ASC;"
 #            print(f"find_domain: sql {sql}")
 #            print(f"find_domain: values {values}")
+#            print(f'find_domain: {sql} {values}')
             result = self._query(sql, values)
             # exit loop if we are not trying to find parents
             if not include_parents:
+                print(f'find_domain: not found and parents not included')
                 break;
             if len(result) == 0:	# nothing returned
                 name_arr.pop(0);	# remove first part and try again
@@ -230,6 +234,8 @@ class db_sqlite3:
 
     ### records
     def find_record(self, *args, **kwargs):
+#        print(f'find_record: args {args}')
+#        print(f'find_record: kwargs {kwargs}')
         fqdn = args[0]
         include_subs = kwargs.get('include_subs',False)
         values={}
@@ -239,11 +245,10 @@ class db_sqlite3:
         if (fqdn != None):
             sql=sql+" WHERE"
             name_arr = fqdn.split('.')
-            res = self.find_domain(".".join(name_arr[1:]))
+#            print(f'find_record: name_arr {name_arr}')
+            res = self.find_domain(".".join(name_arr[1:]), include_parents=True)
             if len(res) == 0:
                 raise Exception("domain not found")
-                values['domain_id'] = res[0]['id']
-                sql=sql+" domain_id = :domain_id AND"
             if fqdn.find('*') == -1:
                 sql=sql+" fqdn = :name"
             else:
