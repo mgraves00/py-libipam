@@ -1,5 +1,5 @@
 #
-VER=1.0.20
+VER=1.0.21
 BASENAME=py-libipam
 RELNAME=${BASENAME}-${VER}
 RELPATH=release
@@ -17,8 +17,9 @@ FILES= LICENSE \
 
 all:
 	@echo "targets:"
-	@echo "  release - final step to push to github"
-	@echo "  prep_release - update version, make package, update distfile... ready to build port and update PLIST"
+	@echo "  push_release - pushes the tag to the origin"
+	@echo "  release - tags the release locally"
+	@echo "  pre_release - updates the version and preps everything. pushes origin, but doesn't tag"
 	@echo "  update_version"
 	@echo "  make_package"
 	@echo "  update_distfile"
